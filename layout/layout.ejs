@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="<%= page.lang || 'en' %>">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<% var docTitle = page.title; %>
+		<% if (!docTitle && is_category()) { docTitle = page.category; } %>
+		<% if (!docTitle && is_archive()) {
+			if (is_month()) { docTitle = page.year + '-' + (page.month < 10 ? '0' : '') + page.month; }
+			else if (is_year()) { docTitle = page.year; }
+			else { docTitle = __('archive.title'); }
+		} %>
+		<% if (!docTitle && page.layout === '404') { docTitle = __('error.not_found'); } %>
+		<title><%= docTitle ? docTitle + ' | ' : '' %><%= config.title %></title>
+		<link rel="icon" href="<%= url_for(theme.logo || '/logo.png') %>" />
+		<%
+			var shareText = page.excerpt ? strip_html(page.excerpt) : '';
+			shareText = String(shareText).replace(/\s+/g, ' ').trim();
+			if (!shareText && config.description) shareText = String(strip_html(config.description)).replace(/\s+/g, ' ').trim();
+			if (shareText.length > 200) shareText = shareText.slice(0, 200).trim();
+			var shareImage = '';
+			if (page.photos && page.photos.length) {
+				shareImage = typeof page.photos[0] === 'string' ? page.photos[0] : (page.photos[0].path || '');
+			}
+			if (!shareImage && page.content) {
+				var shareImg = String(page.content).match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
+				if (shareImg) shareImage = shareImg[1];
+			}
+			if (!shareImage || shareImage.indexOf('data:') === 0) shareImage = theme.logo || '/logo.png';
+			var sharePath = page.path || '/';
+			if (sharePath === 'index.html') sharePath = '/';
+		%>
+		<% if (shareText) { %>
+		<meta name="description" content="<%= shareText %>" />
+		<meta property="og:description" content="<%= shareText %>" />
+		<% } %>
+		<meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>" />
+		<meta property="og:title" content="<%= page.title || config.title %>" />
+		<meta property="og:site_name" content="<%= config.title %>" />
+		<meta property="og:url" content="<%= url_for(sharePath) %>" />
+		<meta property="og:image" content="<%= url_for(shareImage) %>" />
+		<% var font = theme.font || {}; %>
+		<% if (font.url) { %>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="<%= font.url %>" rel="stylesheet" />
+		<% } %>
+		<% var defaultMode = ['night', 'read', 'day'].indexOf(String(theme.mode || '')) >= 0 ? theme.mode : 'read'; %>
+		<!-- Apply the saved display mode before paint to avoid a theme flash. -->
+		<script>
+			try {
+				var saved = localStorage.getItem('fuisun-mode');
+				var mode = saved === 'night' || saved === 'read' || saved === 'day' ? saved : '<%= defaultMode %>';
+				document.documentElement.setAttribute('data-mode', mode);
+				document.documentElement.classList.toggle('dark-theme', mode === 'night');
+			} catch (e) {
+				document.documentElement.setAttribute('data-mode', '<%= defaultMode %>');
+				document.documentElement.classList.toggle('dark-theme', '<%= defaultMode %>' === 'night');
+			}
+		</script>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+		<link rel="stylesheet" href="<%- url_for('/css/style.css') %>" />
+		<noscript>
+			<style>
+				@media (max-width: 480px) {
+					.site-nav__list {
+						display: flex !important;
+						position: static;
+						border-bottom: 0;
+						padding-top: 0;
+					}
+				}
+			</style>
+		</noscript>
+		<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.3.0/dist/iconify-icon.min.js"></script>
+		<% var colors = theme.colors || {}; %>
+		<style>
+			:root {
+				<% if (font.family) { %>--font-family: <%- font.family %>;<% } %>
+				<% if (colors.accent) { %>--accent: <%= colors.accent %>;<% } %>
+				<% if (colors.accent_hover) { %>--accent-hover: <%= colors.accent_hover %>;<% } %>
+				<% if (colors.heading_mark) { %>--heading-mark: <%= colors.heading_mark %>;<% } %>
+				<% if (colors.welcome) { %>--welcome: <%= colors.welcome %>;<% } %>
+				<% if (colors.tag) { %>--tag: <%= colors.tag %>;<% } %>
+			}
+		</style>
+	</head>
+	<body>
+		<a class="skip-link" href="#content"><%= __('nav.skip') %></a>
+		<%- partial('partials/header') %>
+
+		<main id="content" class="site-main"><%- body %></main>
+
+		<%- partial('partials/footer') %>
+		<%- partial('partials/search') %>
+
+		<script type="application/json" id="fuisun-i18n"><%- JSON.stringify({
+			fold: { fold: __('fold.fold'), show: __('fold.show') },
+			code: {
+				hide: __('code.hide'),
+				show: __('code.show'),
+				copy: __('code.copy'),
+				copied: __('code.copied'),
+				failed: __('code.failed')
+			},
+			mode: {
+				night: __('nav.mode', __('mode.night')),
+				read: __('nav.mode', __('mode.read')),
+				day: __('nav.mode', __('mode.day'))
+			},
+			search: {
+				unavailable: __('search.unavailable'),
+				no_results: __('search.no_results'),
+				browse_archives: __('search.browse_archives'),
+				untitled: __('search.untitled')
+			},
+			link: {
+				external: __('link.external'),
+				new_tab: __('link.new_tab')
+			}
+		}).replace(/</g, '\\u003c') %></script>
+		<script src="<%- url_for('/js/main.js') %>"></script>
+	</body>
+</html>

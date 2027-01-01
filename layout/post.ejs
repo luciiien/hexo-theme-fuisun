@@ -1,0 +1,68 @@
+<article class="post-article">
+	<header class="post-header">
+		<h1 class="post-header__title"><%= page.title || __('search.untitled') %></h1>
+		<div class="post-header__meta">
+			<% if (page.updated) { %>
+			<button type="button" class="post-header__date is-updated" aria-expanded="false" aria-label="<%= date(page.date, theme.date_format) %>. <%= __('post.updated', date(page.updated, theme.date_format)) %>">
+				<time datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, theme.date_format) %></time>
+				<span class="post-header__updated" hidden><%= __('post.updated', date(page.updated, theme.date_format)) %></span>
+			</button>
+			<% } else { %>
+			<time class="post-header__date" datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, theme.date_format) %></time>
+			<% } %>
+			<% if (page.categories && page.categories.length) { %>
+			<div class="post-tags">
+				<% page.categories.each(function(category){ %>
+				<a href="<%- url_for(category.path) %>" class="post-tag"><%= category.name %></a>
+				<% }) %>
+			</div>
+			<% } %>
+			<% if (page.tags && page.tags.length) { %>
+			<div class="post-tags">
+				<% page.tags.each(function(tag){ %>
+				<a href="<%- url_for(tag.path) %>" class="post-tag<%= String(tag.name).toLowerCase() === 'fuisun' ? ' is-theme' : '' %>">#<%= tag.name %></a>
+				<% }) %>
+			</div>
+			<% } %>
+		</div>
+	</header>
+
+	<% var tocOn = !theme.toc || theme.toc.enable !== false; %>
+	<% var tocSide = theme.toc && String(theme.toc.position).toLowerCase() === 'left' ? 'left' : 'right'; %>
+	<% var tocHtml = tocOn ? toc(page.content, { min_depth: 1, max_depth: 3, list_number: false, class: 'toc' }) : ''; %>
+	<% if (tocHtml) tocHtml = tocHtml.replace(/<li\b[^>]*>\s*<a\b[^>]*href=(["'])#footnote-label\1[^>]*>[\s\S]*?<\/a>\s*<\/li>/gi, ''); %>
+	<% if (tocHtml) { %>
+	<nav class="post-toc post-toc--<%= tocSide %>" aria-label="<%= __('post.contents') %>">
+		<button type="button" class="post-toc__toggle" aria-expanded="false" aria-controls="post-toc-panel">
+			<span class="post-toc__label"><%= __('post.contents') %></span>
+			<span class="post-toc__hide" aria-hidden="true"><%= __('post.hide') %></span>
+		</button>
+		<div class="post-toc__panel" id="post-toc-panel">
+			<div class="post-toc__panel-inner">
+				<div class="post-toc__list"><%- tocHtml %></div>
+			</div>
+		</div>
+	</nav>
+	<% } %>
+
+	<% if (page.photos && page.photos.length) { %>
+	<div class="post-photos">
+		<% page.photos.forEach(function(photo) { %>
+		<img src="<%- url_for(typeof photo === 'string' ? photo : photo.path) %>" alt="">
+		<% }) %>
+	</div>
+	<% } %>
+	<div class="post-content"><%- page.content %></div>
+	<% if ((page.prev && page.prev.path) || (page.next && page.next.path)) { %>
+	<nav class="post-next" aria-label="<%= __('post.more') %>">
+		<% if (page.next && page.next.path) { %>
+		<a class="post-next__prev" rel="prev" href="<%- url_for(page.next.path) %>"><%= __('post.previous', page.next.title) %></a>
+		<% } %>
+		<% if (page.prev && page.prev.path) { %>
+		<a class="post-next__next" rel="next" href="<%- url_for(page.prev.path) %>"><%= __('post.next', page.prev.title) %></a>
+		<% } %>
+	</nav>
+	<% } %>
+</article>
+
+<%- partial('partials/comments') %>

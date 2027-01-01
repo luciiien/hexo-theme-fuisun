@@ -1,0 +1,8 @@
+<div class="search" id="site-search" hidden data-index="<%- url_for('/search.json') %>" data-archives="<%- url_for('/archives/') %>">
+	<button type="button" class="search__backdrop" aria-label="<%= __('nav.close_search') %>"></button>
+	<div class="search__panel" role="dialog" aria-modal="true" aria-label="<%= __('nav.search') %>">
+		<input class="search__input" type="search" placeholder="<%= __('nav.search') %>" aria-label="<%= __('nav.search') %>" />
+		<p class="search__status" hidden></p>
+		<ul class="search__results"></ul>
+	</div>
+</div>

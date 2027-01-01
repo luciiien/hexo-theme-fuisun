@@ -1,0 +1,79 @@
+# Homepage settings
+recent_posts: 5
+
+# Comments sit between Previous/Next and the footer.
+# Both stay off, and nothing loads, until one is enabled and its fields are set.
+# A post can hide them with `comments: false`.
+# Giscus: https://giscus.app  Waline: https://waline.js.org
+giscus:
+  enable: false
+  repo:
+  repo_id:
+  category:
+  category_id:
+  mapping: pathname
+  lang:
+  reactions: true
+
+waline:
+  enable: false
+  server_url:
+  lang:
+
+# Image to the left of the site name. Off by default.
+# A path in source/, or a full https URL. The included mark is /logo.png.
+# Link previews use this image when a page has no picture. Empty still uses /logo.png.
+logo:
+
+# Interface language is the site `language` in _config.yml: en, zh-Hant, or zh-Hans.
+# The page has no language switch.
+
+# Moment.js format for dates readers see. Leave empty to use the site date_format.
+# https://momentjs.com/docs/#/displaying/format/
+date_format:
+
+# Line above the site title. Leave empty to hide it.
+welcome: "Hi,"
+
+# Welcome panel gradient. On by default. Set false for a flat panel.
+welcome_gradient: true
+
+# Line under the subtitle. HTML is rendered as written. Leave empty to hide it.
+# A button with class "home-mode" and data-mode "night", "read", or "day"
+# is handled by source/js/main.js. Add your own hooks there.
+description: 'Click to switch <button type="button" class="home-mode" data-mode="night">night</button>, <button type="button" class="home-mode" data-mode="read">read</button>, or <button type="button" class="home-mode" data-mode="day">day</button>.'
+
+# Default display mode: night, read, or day.
+# A reader's own choice in the browser overrides this.
+mode: read
+
+# Default typeface. `family` is the CSS font-family stack.
+# `url` loads it. Leave `url` empty to use a font already on the system.
+font:
+  family: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  url: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+
+# Article contents. position is "left" or "right".
+# It sits outside the article column. Readers can collapse it to that corner.
+toc:
+  enable: true
+  position: left
+
+# Theme colors. Any CSS color works, for example "#60a5fa".
+colors:
+  accent: "#60a5fa"
+  accent_hover: "#93c5fd"
+  heading_mark: "#60a5fa"
+  welcome: "#60a5fa"
+  # Tag label color. Leave empty to keep the current colors.
+  tag: ""
+
+# Homepage social/profile links. Use a bare name for built-in Iconify mappings,
+# or an explicit Iconify icon name such as "mdi:instagram".
+links:
+  - name: GitHub
+    icon: github
+    url: https://github.com/
+  - name: Email
+    icon: email
+    url: mailto:hello@example.com

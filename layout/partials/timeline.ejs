@@ -1,0 +1,29 @@
+<%
+var timelineYears = [];
+var timelineGroups = {};
+posts.each(function(post) {
+	var year = date(post.date, 'YYYY');
+	if (!timelineGroups[year]) {
+		timelineGroups[year] = [];
+		timelineYears.push(year);
+	}
+	timelineGroups[year].push(post);
+});
+%>
+<div class="timeline">
+	<% timelineYears.forEach(function(year) { %>
+	<section class="timeline__group">
+		<h2 class="timeline__year"><a class="timeline__year-link" href="<%- url_for('/archives/' + year + '/') %>"><%= year %></a></h2>
+		<ol class="timeline__list">
+			<% timelineGroups[year].forEach(function(post) { %>
+			<li class="timeline__item">
+				<a class="timeline__link" href="<%- url_for(post.path) %>">
+					<time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, theme.date_format) %></time>
+					<span class="timeline__title"><%= post.title || __('search.untitled') %></span>
+				</a>
+			</li>
+			<% }) %>
+		</ol>
+	</section>
+	<% }) %>
+</div>

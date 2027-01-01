@@ -1,0 +1,19 @@
+<% var allTags = site.tags.sort('name', 1); %>
+
+<section class="tags-hero">
+	<h1 class="tags-hero__title"><%= __('tags.title') %></h1>
+	<p class="tags-hero__subtitle"><%= __('tags.browse', site.tags.length) %></p>
+</section>
+
+<% if (allTags.length) { %>
+<div class="tags-grid">
+	<% allTags.each(function(tag){ %>
+	<a href="<%- url_for(tag.path) %>" class="tag-card<%= String(tag.name).toLowerCase() === 'fuisun' ? ' is-theme' : '' %>">
+		<span class="tag-card__name">#<%= tag.name %></span>
+		<span class="tag-card__count"><%= _p('tags.count', tag.length) %></span>
+	</a>
+	<% }) %>
+</div>
+<% } else { %>
+<p class="tags-empty"><%= __('tags.empty') %></p>
+<% } %>

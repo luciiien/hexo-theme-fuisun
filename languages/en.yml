@@ -1,0 +1,87 @@
+nav:
+  main: Main
+  menu: Menu
+  home: Home
+  tags: Tags
+  archives: Archives
+  search: Search
+  close_search: Close search
+  skip: Skip to content
+  mode: "Display mode: %s"
+link:
+  external: external
+  new_tab: opens in a new tab
+mode:
+  night: night
+  read: read
+  day: day
+home:
+  subtitle: Thoughts, notes, and experiments.
+  browse_archives: Browse archives
+  explore_tags: Explore tags
+  stats: Site stats
+  posts: Posts
+  tags: Tags
+  latest_post: Latest post
+  latest_posts: Latest posts
+  see_all: "See all →"
+archive:
+  title: Archives
+  count:
+    one: "%d post so far..."
+    other: "%d posts so far..."
+  year_count:
+    one: "%d post from this year"
+    other: "%d posts from this year"
+  month_count:
+    one: "%d post from this month"
+    other: "%d posts from this month"
+  all: "← All archives"
+tags:
+  title: Tags
+  browse: "Browse %d topics across the blog."
+  empty: No tags yet. Add tags to your posts to see them here.
+  count:
+    one: "%d post"
+    other: "%d posts"
+tag:
+  count:
+    one: "%d post tagged with %s."
+    other: "%d posts tagged with %s."
+category:
+  count:
+    one: "%d post in %s."
+    other: "%d posts in %s."
+pagination:
+  label: Pagination
+  newer: "← Newer"
+  older: "Older →"
+  page: "Page %d of %d"
+post:
+  updated: "Updated %s"
+  more: More posts
+  previous: "Previous: %s"
+  next: "Next: %s"
+  contents: Contents
+  notes: Notes
+  hide: Hide
+footer:
+  powered: "Powered by %s"
+  theme: "Theme %s"
+search:
+  unavailable: Search unavailable
+  no_results: No results
+  browse_archives: Browse archives
+  untitled: Untitled
+error:
+  not_found: Page not found
+  missing: That page is not here.
+code:
+  hide: Hide this code
+  show: Show this code
+  copy: Copy
+  copied: Copied
+  failed: Failed
+fold:
+  fold: Fold this section
+  show: Show this section

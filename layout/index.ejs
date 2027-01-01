@@ -1,0 +1,84 @@
+<% var recentLimit = theme.recent_posts || 3; %>
+<% var recentPosts = site.posts.sort('date', -1).limit(recentLimit); %>
+<% var latestPost = site.posts.sort('date', -1).first(); %>
+
+<section class="home-hero<%= theme.welcome_gradient === false ? '' : ' home-hero--gradient' %>">
+	<% var welcomeText = theme.welcome == null ? 'Hi,' : theme.welcome %>
+	<% if (welcomeText) { %>
+	<p class="home-hero__eyebrow"><%= welcomeText %></p>
+	<% } %>
+	<h1 class="home-hero__title"><%= config.title %></h1>
+	<% if (config.subtitle) { %>
+	<p class="home-hero__subtitle"><%= config.subtitle %></p>
+	<% } else { %>
+	<p class="home-hero__subtitle"><%= __('home.subtitle') %></p>
+	<% } %>
+	<% if (theme.description) { %>
+	<p class="home-hero__description"><%- theme.description %></p>
+	<% } %>
+	<% var homeLinks = theme.links || []; %>
+	<% if (homeLinks.length) { %>
+	<div class="home-hero__links">
+		<% homeLinks.forEach(function(link) { %>
+		<% if (!link || !link.url || !link.name) return; %>
+		<% var linkKey = String(link.icon || link.name).toLowerCase(); %>
+		<% var linkKind = linkKey === 'email' || String(link.url).indexOf('mailto:') === 0 ? 'email' : linkKey; %>
+		<%
+			var iconName;
+			if (link.icon && String(link.icon).indexOf(':') >= 0) {
+				iconName = link.icon;
+			} else {
+				var iconMap = {
+					email: 'mdi:email',
+					github: 'simple-icons:github',
+					x: 'simple-icons:x',
+					twitter: 'simple-icons:twitter',
+					linkedin: 'simple-icons:linkedin',
+					mastodon: 'simple-icons:mastodon',
+					youtube: 'simple-icons:youtube',
+					discord: 'simple-icons:discord',
+					rss: 'mdi:rss',
+					link: 'mdi:link-variant'
+				};
+				iconName = iconMap[linkKind] || 'mdi:link-variant';
+			}
+		%>
+		<a class="home-link" href="<%= link.url %>"<% if (linkKind !== 'email') { %> target="_blank" rel="noopener"<% } %> aria-label="<%= link.name %>">
+			<iconify-icon class="home-link__icon" icon="<%= iconName %>" aria-hidden="true"></iconify-icon>
+			<span><%= link.name %></span>
+		</a>
+		<% }) %>
+	</div>
+	<% } %>
+	<div class="home-hero__actions">
+		<a href="<%- url_for('/archives') %>" class="home-btn home-btn--primary"><%= __('home.browse_archives') %></a>
+		<a href="<%- url_for('/tags') %>" class="home-btn home-btn--ghost"><%= __('home.explore_tags') %></a>
+	</div>
+</section>
+
+<section class="home-stats" aria-label="<%= __('home.stats') %>">
+	<a class="home-stat" href="<%- url_for('/archives') %>">
+		<span class="home-stat__value"><%= site.posts.length %></span>
+		<span class="home-stat__label"><%= __('home.posts') %></span>
+	</a>
+	<a class="home-stat" href="<%- url_for('/tags') %>">
+		<span class="home-stat__value"><%= site.tags.length %></span>
+		<span class="home-stat__label"><%= __('home.tags') %></span>
+	</a>
+	<% if (latestPost) { %>
+	<a class="home-stat" href="<%- url_for(latestPost.path) %>">
+		<span class="home-stat__value"><%= date(latestPost.date, theme.date_format) %></span>
+		<span class="home-stat__label"><%= __('home.latest_post') %></span>
+	</a>
+	<% } %>
+</section>
+
+<section class="home-section">
+	<div class="home-section__header">
+		<h2 class="home-section__title"><%= __('home.latest_posts') %></h2>
+		<% if (site.posts.length > recentLimit) { %>
+		<a href="<%- url_for('/archives') %>" class="home-section__link"><%= __('home.see_all') %></a>
+		<% } %>
+	</div>
+	<%- partial('partials/timeline', { posts: recentPosts }) %>
+</section>

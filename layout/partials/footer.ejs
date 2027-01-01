@@ -1,0 +1,8 @@
+<footer class="site-footer">
+	<div class="site-footer__inner">
+		<span class="site-footer__brand"><%= config.title %></span>
+		<% var hexoLink = '<a class="site-footer__link" href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a>'; %>
+		<% var themeMark = '<span class="site-footer__theme">Fuisun</span>'; %>
+		<span class="site-footer__meta">&copy; <%= date(new Date(), 'YYYY') %><% if (config.author) { %> <%= config.author %><% } %> · <%- __('footer.powered', hexoLink) %> · <%- __('footer.theme', themeMark) %></span>
+	</div>
+</footer>

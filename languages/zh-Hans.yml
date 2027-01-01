@@ -1,0 +1,87 @@
+nav:
+  main: 主导航
+  menu: 菜单
+  home: 首页
+  tags: 标签
+  archives: 归档
+  search: 搜索
+  close_search: 关闭搜索
+  skip: 跳到正文
+  mode: "显示模式：%s"
+link:
+  external: 外部链接
+  new_tab: 在新标签页打开
+mode:
+  night: 夜晚
+  read: 阅读
+  day: 日间
+home:
+  subtitle: 一些想法、笔记和尝试。
+  browse_archives: 浏览归档
+  explore_tags: 浏览标签
+  stats: 站点统计
+  posts: 文章
+  tags: 标签
+  latest_post: 最新文章
+  latest_posts: 最新文章
+  see_all: "全部 →"
+archive:
+  title: 归档
+  count:
+    one: "目前 %d 篇..."
+    other: "目前 %d 篇..."
+  year_count:
+    one: "这一年 %d 篇"
+    other: "这一年 %d 篇"
+  month_count:
+    one: "这个月 %d 篇"
+    other: "这个月 %d 篇"
+  all: "← 全部归档"
+tags:
+  title: 标签
+  browse: "浏览全站 %d 个主题。"
+  empty: 还没有标签。在文章里加上标签后会出现在这里。
+  count:
+    one: "%d 篇"
+    other: "%d 篇"
+tag:
+  count:
+    one: "%d 篇文章标为 %s。"
+    other: "%d 篇文章标为 %s。"
+category:
+  count:
+    one: "%d 篇文章属于 %s。"
+    other: "%d 篇文章属于 %s。"
+pagination:
+  label: 分页
+  newer: "← 较新"
+  older: "较旧 →"
+  page: "第 %d 页，共 %d 页"
+post:
+  updated: "更新于 %s"
+  more: 更多文章
+  previous: "较旧：%s"
+  next: "较新：%s"
+  contents: 目录
+  notes: 注释
+  hide: 隐藏
+footer:
+  powered: "由 %s 驱动"
+  theme: "主题 %s"
+search:
+  unavailable: 无法搜索
+  no_results: 没有结果
+  browse_archives: 浏览归档
+  untitled: 未命名
+error:
+  not_found: 找不到这个页面
+  missing: 这个页面不在这里。
+code:
+  hide: 隐藏这段代码
+  show: 显示这段代码
+  copy: 复制
+  copied: 已复制
+  failed: 失败
+fold:
+  fold: 折叠此节
+  show: 展开此节

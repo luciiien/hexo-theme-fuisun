@@ -1,0 +1,31 @@
+<%
+	var archiveHeading = __('archive.title');
+	var archiveTotal = site.posts.length;
+	var archiveCountKey = 'archive.count';
+	if (is_month() || is_year()) {
+		archiveTotal = 0;
+		site.posts.each(function(post) {
+			if (Number(date(post.date, 'YYYY')) !== Number(page.year)) return;
+			if (is_month() && Number(date(post.date, 'M')) !== Number(page.month)) return;
+			archiveTotal += 1;
+		});
+	}
+	if (is_month()) {
+		archiveHeading = page.year + '-' + (page.month < 10 ? '0' : '') + page.month;
+		archiveCountKey = 'archive.month_count';
+	} else if (is_year()) {
+		archiveHeading = page.year;
+		archiveCountKey = 'archive.year_count';
+	}
+%>
+<section class="page-hero">
+	<h1 class="page-hero__title"><%= archiveHeading %></h1>
+	<p class="page-hero__subtitle"><%= _p(archiveCountKey, archiveTotal) %></p>
+	<% if (is_year()) { %>
+	<p class="page-hero__back"><a href="<%- url_for('/archives/') %>"><%= __('archive.all') %></a></p>
+	<% } %>
+</section>
+
+<%- partial('partials/timeline', { posts: page.posts }) %>
+
+<%- partial('partials/pagination') %>

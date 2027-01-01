@@ -1,0 +1,8 @@
+<section class="page-hero">
+	<h1 class="page-hero__title"><%= __('error.not_found') %></h1>
+	<p class="page-hero__subtitle"><%= __('error.missing') %></p>
+</section>
+<div class="home-hero__actions">
+	<a class="home-btn home-btn--primary" href="<%- url_for('/') %>"><%= __('nav.home') %></a>
+	<a class="home-btn home-btn--ghost" href="<%- url_for('/archives/') %>"><%= __('nav.archives') %></a>
+</div>

@@ -1,0 +1,52 @@
+<%
+	var giscus = theme.giscus || {};
+	var waline = theme.waline || {};
+	var giscusOn = giscus.enable !== false && giscus.enable && giscus.repo && giscus.repo_id && giscus.category && giscus.category_id;
+	var walineOn = waline.enable !== false && waline.enable && waline.server_url;
+	var siteLang = String(config.language || 'en');
+	var giscusLang = giscus.lang || ({ 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' }[siteLang] || 'en');
+	var walineLang = waline.lang || ({ 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' }[siteLang] || 'en');
+%>
+<% if (page.comments !== false && (giscusOn || walineOn)) { %>
+<div class="post-comments">
+	<% if (giscusOn) { %>
+	<div class="giscus"></div>
+	<script>
+		(function () {
+			var mode = document.documentElement.getAttribute('data-mode');
+			var script = document.createElement('script');
+			script.src = 'https://giscus.app/client.js';
+			script.async = true;
+			script.crossOrigin = 'anonymous';
+			script.setAttribute('data-repo', <%- JSON.stringify(giscus.repo) %>);
+			script.setAttribute('data-repo-id', <%- JSON.stringify(giscus.repo_id) %>);
+			script.setAttribute('data-category', <%- JSON.stringify(giscus.category) %>);
+			script.setAttribute('data-category-id', <%- JSON.stringify(giscus.category_id) %>);
+			script.setAttribute('data-mapping', <%- JSON.stringify(giscus.mapping || 'pathname') %>);
+			script.setAttribute('data-strict', '0');
+			script.setAttribute('data-reactions-enabled', '<%= giscus.reactions === false ? "0" : "1" %>');
+			script.setAttribute('data-emit-metadata', '0');
+			script.setAttribute('data-input-position', 'bottom');
+			script.setAttribute('data-theme', mode === 'night' ? 'noborder_dark' : 'noborder_light');
+			script.setAttribute('data-lang', <%- JSON.stringify(giscusLang) %>);
+			script.setAttribute('data-loading', 'lazy');
+			document.currentScript.previousElementSibling.appendChild(script);
+		})();
+	</script>
+	<% } %>
+	<% if (walineOn) { %>
+	<div id="waline"></div>
+	<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+	<script type="module">
+		import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+		init({
+			el: '#waline',
+			serverURL: <%- JSON.stringify(waline.server_url) %>,
+			lang: <%- JSON.stringify(walineLang) %>,
+			dark: 'html.dark-theme',
+			path: location.pathname
+		});
+	</script>
+	<% } %>
+</div>
+<% } %>

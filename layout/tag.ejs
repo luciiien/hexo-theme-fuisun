@@ -1,0 +1,9 @@
+<% var tag = site.tags.findOne({ name: page.tag }); %>
+<section class="page-hero">
+	<h1 class="page-hero__title<%= String(page.tag).toLowerCase() === 'fuisun' ? ' is-theme' : '' %>">#<%= page.tag %></h1>
+	<p class="page-hero__subtitle"><%= _p('tag.count', tag ? tag.length : page.posts.length, page.tag) %></p>
+</section>
+
+<%- partial('partials/timeline', { posts: page.posts }) %>
+
+<%- partial('partials/pagination') %>
